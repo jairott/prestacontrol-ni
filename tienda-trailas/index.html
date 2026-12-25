@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accesorios para tu traila</title>
+<meta name="claude:search" content="Catálogo en borrador de cintas, rach y accesorios para trailas. Muestra cada producto con su precio y un botón para pedirlo por WhatsApp.">
+<style>
+:root{--bg:#f4f4f1;--card:#fff;--ink:#17191c;--mute:#5d636b;--line:#dcdcd6;--brand:#f2b705;--wa:#177a43}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:28px 16px;border-bottom:6px solid var(--brand)}
+.wrap{max-width:980px;margin:0 auto}
+h1{margin:0;font-size:28px;line-height:1.15}
+header p{margin:8px 0 0;color:#d5d7da}
+.aviso{background:#fff4cc;border:1px solid #e3c04a;border-radius:8px;padding:10px 12px;margin:16px 0;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card[hidden]{display:none}
+.foto{background:#ecece7;border-radius:8px;height:130px;display:grid;place-items:center}
+h2{font-size:17px;margin:0}
+.det{color:var(--mute);font-size:14px;margin:0;flex:1}
+.precio{font-size:24px;font-weight:700}
+.wa{display:block;text-align:center;background:var(--wa);color:#fff;text-decoration:none;padding:11px;border-radius:8px;font-weight:600}
+section.como{margin:28px 0}
+footer{color:var(--mute);font-size:13px;padding:0 0 32px}
+main{padding:0 16px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Accesorios para tu traila</h1>
+<p>Cintas, rach y más. Pide por WhatsApp.</p>
+</div></header>
+<main><div class="wrap">
+<div class="aviso"><strong>Borrador:</strong> precios, fotos y disponibilidad están por confirmar con el proveedor.</div>
+<nav id="filtros">
+<button data-f="todo" aria-pressed="true">Todo</button>
+<button data-f="rach" aria-pressed="false">Rach</button>
+<button data-f="cintas" aria-pressed="false">Cintas</button>
+<button data-f="extras" aria-pressed="false">Candados y luces</button>
+</nav>
+<div class="grid" id="grid"></div>
+<section class="como">
+<h2>¿Cómo comprar?</h2>
+<ol><li>Toca «Pedir por WhatsApp» en el producto.</li><li>Te confirmamos precio, disponibilidad y tiempo de entrega.</li><li>Pagas y te enviamos tu pedido.</li></ol>
+<p>¿Buscas otra medida? Escríbenos y la buscamos.</p>
+</section>
+<footer>No enviamos promociones sin tu permiso.</footer>
+</div></main>
+<script>
+// Número de WhatsApp para pedidos: solo dígitos, con código de país. Vacío = el cliente elige el contacto.
+const WHATSAPP = "";
+const P = [
+ ["rach","2 rach de 4\" con cadena","Par de matracas de 4\" con cadena para asegurar carga.",79.99,"r"],
+ ["cintas","4 cintas con rach 2\" x 27' con cadena","Paquete de 4, con anclaje de cadena.",114.99,"c"],
+ ["cintas","4 cintas con rach 2\" x 30' gancho plano","Paquete de 4, gancho plano.",54.99,"c"],
+ ["cintas","4 cintas para llanta 2\" x 10'","Paquete de 4 para asegurar vehículos por la llanta.",54.99,"c"],
+ ["cintas","4 cintas de winche 4\" x 30'","Paquete de 4 cintas. No incluye winche.",49.99,"c"],
+ ["extras","Candado de enganche","Protege tu traila contra robo.",39.99,"k"],
+ ["extras","Kit de luces LED","Luces traseras para traila.",35.99,"l"]
+];
+const I = {
+ r:'<path d="M20 50h60l20-18h24v14h-20l-18 16H20z" fill="#3a3f45"/><circle cx="84" cy="48" r="9" fill="#f2b705"/><path d="M20 56H4" stroke="#8b9097" stroke-width="7" stroke-dasharray="8 3"/>',
+ c:'<circle cx="55" cy="45" r="32" fill="none" stroke="#f2b705" stroke-width="16"/><circle cx="55" cy="45" r="14" fill="none" stroke="#c99700" stroke-width="4"/><path d="M80 66h42v-14" fill="none" stroke="#3a3f45" stroke-width="8"/>',
+ k:'<path d="M48 45V32a18 18 0 0136 0v13" fill="none" stroke="#8b9097" stroke-width="9"/><rect x="40" y="42" width="52" height="40" rx="7" fill="#3a3f45"/><circle cx="66" cy="60" r="6" fill="#f2b705"/>',
+ l:'<rect x="14" y="28" width="46" height="34" rx="6" fill="#c62828"/><rect x="72" y="28" width="46" height="34" rx="6" fill="#c62828"/><path d="M22 45h30M80 45h30" stroke="#ff8a80" stroke-width="6" stroke-dasharray="5 4"/>'
+};
+const g = document.getElementById("grid");
+for (const [cat,n,d,pr,i] of P) {
+  const a = document.createElement("article");
+  a.className = "card"; a.dataset.c = cat;
+  const msg = encodeURIComponent("Hola, me interesa: " + n + " ($" + pr.toFixed(2) + ")");
+  a.innerHTML = '<div class="foto"><svg width="132" height="90" viewBox="0 0 132 90" aria-hidden="true">'+I[i]+'</svg></div><h2></h2><p class="det"></p><div class="precio">$'+pr.toFixed(2)+'</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">Pedir por WhatsApp</a>';
+  a.querySelector("h2").textContent = n; a.querySelector(".det").textContent = d;
+  g.append(a);
+}
+document.getElementById("filtros").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of e.currentTarget.children) x.setAttribute("aria-pressed", x === b);
+  for (const c of g.children) c.hidden = b.dataset.f !== "todo" && c.dataset.c !== b.dataset.f;
+});
+</script>
+</body>
+</html>
